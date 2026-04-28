@@ -1,0 +1,412 @@
+.scholarships-page {
+    min-height: 100vh;
+    padding-top: calc(var(--nav-height) + var(--space-8));
+    padding-bottom: var(--space-9);
+}
+
+.scholarships-header {
+    text-align: center;
+    margin-bottom: var(--space-6);
+}
+
+/* Profile Banner */
+.profile-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-5);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-5);
+}
+
+.profile-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.profile-icon {
+    font-size: 32px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.profile-label {
+    font-size: var(--text-footnote);
+    font-weight: var(--weight-semibold);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.profile-values {
+    font-size: var(--text-body);
+    color: var(--text-primary);
+}
+
+/* Profile Editor */
+.profile-editor {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    margin-bottom: var(--space-5);
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-5);
+}
+
+.profile-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.profile-field label {
+    font-size: var(--text-caption);
+    font-weight: var(--weight-medium);
+    color: var(--text-secondary);
+}
+
+.profile-field input[type="range"] {
+    width: 100%;
+}
+
+.profile-field input[type="number"],
+.profile-field select {
+    padding: var(--space-2) var(--space-3);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-body);
+    color: var(--text-primary);
+}
+
+.profile-field select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23888'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 16px;
+    padding-right: 32px;
+}
+
+.profile-field select option {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.field-value {
+    font-size: var(--text-caption);
+    font-weight: var(--weight-semibold);
+    color: var(--accent-primary);
+}
+
+/* Filters */
+.scholarship-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-5);
+}
+
+.filter-pills {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.results-count {
+    font-size: var(--text-body);
+    color: var(--text-secondary);
+}
+
+/* Scholarship Cards */
+.scholarships-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.scholarship-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    transition: all var(--transition-fast);
+}
+
+.scholarship-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.scholarship-card.high-match {
+    border-color: var(--accent-success);
+    background: rgba(52, 199, 89, 0.03);
+}
+
+.scholarship-card.expired {
+    opacity: 0.6;
+}
+
+.scholarship-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+}
+
+.scholarship-type {
+    font-size: var(--text-footnote);
+    font-weight: var(--weight-medium);
+    color: var(--text-tertiary);
+}
+
+.match-badge {
+    padding: var(--space-1) var(--space-3);
+    background: var(--accent-success);
+    color: white;
+    font-size: var(--text-footnote);
+    font-weight: var(--weight-semibold);
+    border-radius: var(--radius-full);
+}
+
+.scholarship-name {
+    font-size: var(--text-title-2);
+    font-weight: var(--weight-semibold);
+    margin-bottom: var(--space-1);
+}
+
+.scholarship-provider {
+    font-size: var(--text-caption);
+    color: var(--accent-primary);
+    margin-bottom: var(--space-2);
+}
+
+.scholarship-desc {
+    font-size: var(--text-body);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+.scholarship-details {
+    display: flex;
+    gap: var(--space-6);
+    margin-bottom: var(--space-4);
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.detail-label {
+    font-size: var(--text-footnote);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.detail-value {
+    font-size: var(--text-body-large);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+}
+
+.detail-value.award {
+    color: var(--accent-success);
+}
+
+.award-type {
+    font-size: var(--text-caption);
+    font-weight: var(--weight-regular);
+    color: var(--text-tertiary);
+}
+
+.detail-value.urgent {
+    color: var(--accent-warning);
+}
+
+.urgent-badge {
+    display: inline-block;
+    margin-left: var(--space-2);
+    font-size: var(--text-footnote);
+}
+
+.expired-badge {
+    display: inline-block;
+    margin-left: var(--space-2);
+    padding: 2px 6px;
+    background: var(--text-tertiary);
+    color: white;
+    font-size: var(--text-footnote);
+    border-radius: var(--radius-sm);
+}
+
+/* Eligibility */
+.eligibility-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-4);
+}
+
+.eligibility-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.eligibility-tag {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-footnote);
+    font-weight: var(--weight-medium);
+    border-radius: var(--radius-full);
+}
+
+.eligibility-tag.match {
+    background: rgba(52, 199, 89, 0.15);
+    color: var(--accent-success);
+}
+
+.eligibility-tag.miss {
+    background: rgba(255, 59, 48, 0.1);
+    color: var(--accent-danger);
+}
+
+/* Actions */
+.scholarship-actions {
+    display: flex;
+    gap: var(--space-3);
+}
+
+/* Documents Section */
+.documents-section {
+    margin-top: var(--space-3);
+    padding: var(--space-3);
+    background: var(--bg-primary);
+    border: 1px dashed var(--border-light);
+    border-radius: var(--radius-md);
+}
+
+.documents-toggle {
+    cursor: pointer;
+    font-size: var(--text-caption);
+    font-weight: var(--weight-medium);
+    color: var(--text-secondary);
+    list-style: none;
+}
+
+.documents-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.documents-toggle::before {
+    content: '▶ ';
+    font-size: 10px;
+    transition: transform var(--transition-fast);
+    display: inline-block;
+}
+
+details[open] .documents-toggle::before {
+    transform: rotate(90deg);
+}
+
+.documents-list {
+    margin-top: var(--space-3);
+    padding-left: var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-2);
+    list-style: none;
+}
+
+.documents-list li {
+    font-size: var(--text-footnote);
+    color: var(--text-secondary);
+}
+
+/* Help Section */
+.help-section {
+    margin-top: var(--space-8);
+    padding: var(--space-6);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+}
+
+.help-section h3 {
+    font-size: var(--text-title-2);
+    margin-bottom: var(--space-4);
+}
+
+.help-section ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.help-section li {
+    font-size: var(--text-body);
+    color: var(--text-secondary);
+    padding-left: var(--space-5);
+    position: relative;
+}
+
+.help-section li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-banner {
+        flex-direction: column;
+        gap: var(--space-4);
+        text-align: center;
+    }
+
+    .profile-summary {
+        flex-direction: column;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .scholarship-filters {
+        flex-direction: column;
+        gap: var(--space-4);
+        align-items: stretch;
+    }
+
+    .filter-pills {
+        justify-content: center;
+    }
+
+    .results-count {
+        text-align: center;
+    }
+
+    .scholarship-details {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .scholarship-actions {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,79 @@
+.search-container {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.search-form {
+    width: 100%;
+}
+
+.search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    left: var(--space-5);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-tertiary);
+    pointer-events: none;
+}
+
+.search-input {
+    padding: var(--space-4) var(--space-6);
+    padding-left: 52px;
+    font-size: var(--text-body-large);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-light);
+}
+
+.search-input:focus {
+    box-shadow: var(--shadow-lg), 0 0 0 3px rgba(0, 113, 227, 0.15);
+}
+
+.popular-searches {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+}
+
+.popular-label {
+    font-size: var(--text-caption);
+    color: var(--text-tertiary);
+}
+
+.popular-term {
+    font-size: var(--text-caption);
+    font-weight: var(--weight-medium);
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.popular-term:hover {
+    color: var(--accent-primary);
+    background: rgba(0, 113, 227, 0.08);
+}
+
+/* Compact variant */
+.search-compact .search-input {
+    padding: var(--space-3) var(--space-5);
+    padding-left: 44px;
+    font-size: var(--text-body);
+}
+
+.search-compact .search-icon {
+    left: var(--space-4);
+}

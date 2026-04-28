@@ -1,0 +1,333 @@
+.university-card {
+    display: block;
+    background: var(--bg-elevated);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: all var(--transition-normal) var(--ease-out);
+    position: relative;
+}
+
+.university-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 113, 227, 0.03) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.university-card:hover::before {
+    opacity: 1;
+}
+
+.university-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        0 0 0 1px var(--accent-primary);
+    border-color: transparent;
+}
+
+.university-card:focus-visible {
+    outline: none;
+    box-shadow:
+        0 0 0 3px var(--bg-primary),
+        0 0 0 6px var(--accent-primary);
+    transform: translateY(-4px);
+}
+
+.university-card:active {
+    transform: translateY(-4px) scale(0.99);
+}
+
+.university-card:hover .card-arrow {
+    transform: translateX(4px);
+    opacity: 1;
+}
+
+.card-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+}
+
+.card-image-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.3) 100%);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.university-card:hover .card-image-wrapper::after {
+    opacity: 1;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow) var(--ease-out);
+}
+
+.university-card:hover .card-image {
+    transform: scale(1.08);
+}
+
+.card-rank {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    padding: var(--space-1) var(--space-3);
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: white;
+    font-size: var(--text-footnote);
+    font-weight: var(--weight-semibold);
+    border-radius: var(--radius-full);
+    z-index: 2;
+    transition: all var(--transition-fast);
+}
+
+.university-card:hover .card-rank {
+    background: var(--accent-primary);
+    transform: scale(1.05);
+}
+
+.card-shortlist {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: none;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-out);
+    opacity: 0;
+    transform: scale(0.8);
+    z-index: 2;
+}
+
+.university-card:hover .card-shortlist {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.card-shortlist:hover {
+    background: white;
+    transform: scale(1.15) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-shortlist:active {
+    transform: scale(1.05) !important;
+}
+
+.card-shortlist.active {
+    opacity: 1;
+    background: var(--accent-danger);
+    color: white;
+    transform: scale(1);
+    animation: heart-pop 0.3s ease;
+}
+
+@keyframes heart-pop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.card-body {
+    padding: var(--space-4) var(--space-5);
+    position: relative;
+}
+
+.card-title {
+    font-size: var(--text-title-1);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-1);
+    transition: color var(--transition-fast);
+}
+
+.university-card:hover .card-title {
+    color: var(--accent-primary);
+}
+
+.card-location {
+    font-size: var(--text-caption);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    line-height: 1.4;
+}
+
+.card-location::before {
+    content: '📍';
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.card-stats {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: var(--space-4);
+}
+
+.card-stat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1);
+}
+
+.card-stat .stat-value {
+    font-size: var(--text-body-large);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+}
+
+.card-stat .stat-label {
+    font-size: var(--text-footnote);
+    color: var(--text-tertiary);
+}
+
+.confidence-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-left: var(--space-2);
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+    cursor: help;
+    position: relative;
+}
+
+.confidence-dot::after {
+    content: 'Verified';
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 6px;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-size: 9px;
+    font-weight: var(--weight-medium);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+}
+
+.confidence-dot:hover::after {
+    opacity: 1;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.confidence-dot[data-grade="A"] {
+    background: var(--confidence-a);
+}
+
+.confidence-dot[data-grade="B"] {
+    background: var(--confidence-b);
+}
+
+.confidence-dot[data-grade="C"] {
+    background: var(--confidence-c);
+}
+
+.confidence-dot[data-grade="D"] {
+    background: var(--confidence-d);
+}
+
+.confidence-dot[data-grade="F"] {
+    background: var(--confidence-f);
+}
+
+.card-programs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    font-size: var(--text-footnote);
+}
+
+.card-program-pill {
+    padding: var(--space-1) var(--space-2);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border-radius: var(--radius-sm);
+    font-weight: var(--weight-medium);
+    transition: all var(--transition-fast);
+}
+
+.university-card:hover .card-program-pill {
+    background: rgba(0, 113, 227, 0.1);
+    color: var(--accent-primary);
+}
+
+.card-arrow {
+    position: absolute;
+    bottom: var(--space-5);
+    right: var(--space-5);
+    font-size: var(--text-title-1);
+    color: var(--accent-primary);
+    opacity: 0;
+    transition: all var(--transition-fast);
+}
+
+@media (max-width: 768px) {
+    .card-stats {
+        flex-wrap: wrap;
+    }
+
+    .card-stat {
+        min-width: 45%;
+    }
+
+    .card-shortlist {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

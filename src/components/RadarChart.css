@@ -1,0 +1,108 @@
+.radar-chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: var(--space-4);
+}
+
+.radar-chart {
+    width: 100%;
+    height: auto;
+}
+
+.radar-grid {
+    fill: none;
+    stroke: var(--border-light);
+    stroke-width: 1;
+}
+
+.radar-axis {
+    stroke: var(--border-medium);
+    stroke-width: 1;
+}
+
+.radar-polygon {
+    transition: opacity var(--transition-fast);
+}
+
+.radar-polygon:hover {
+    opacity: 0.9;
+}
+
+.radar-point {
+    transition: r var(--transition-fast);
+}
+
+.radar-point:hover {
+    r: 6;
+}
+
+.radar-labels {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.radar-label {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: var(--text-footnote);
+    font-weight: var(--weight-medium);
+    color: var(--text-secondary);
+    text-align: center;
+    white-space: nowrap;
+    max-width: 70px;
+}
+
+.radar-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-light);
+}
+
+.radar-legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.radar-legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.radar-legend-label {
+    font-size: var(--text-caption);
+    color: var(--text-primary);
+    font-weight: var(--weight-medium);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .radar-chart-container {
+        max-width: 300px;
+        padding: var(--space-3);
+    }
+
+    .radar-label {
+        font-size: 10px;
+        max-width: 50px;
+    }
+
+    .radar-legend {
+        gap: var(--space-2);
+    }
+
+    .radar-legend-label {
+        font-size: var(--text-footnote);
+    }
+}

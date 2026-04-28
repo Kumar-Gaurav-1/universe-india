@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>UniVerse India — Find Your Perfect University</title>
+    <meta name="title" content="UniVerse India — Find Your Perfect University" />
+    <meta name="description" content="Discover Indian universities with verified data, true costs, and real placement numbers. Compare 35+ top institutions including IITs, NITs, IIITs, and more. Make informed decisions with confidence." />
+    <meta name="keywords" content="Indian universities, IIT, NIT, IIIT, engineering colleges, JEE counseling, college comparison, admission cutoffs, university rankings, higher education India" />
+    <meta name="author" content="UniVerse India" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://universe-india.com/" />
+    <meta property="og:title" content="UniVerse India — Find Your Perfect University" />
+    <meta property="og:description" content="Discover Indian universities with verified data, true costs, and real placement numbers. Compare 35+ top institutions. Make informed decisions with confidence." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://universe-india.com/" />
+    <meta property="twitter:title" content="UniVerse India — Find Your Perfect University" />
+    <meta property="twitter:description" content="Discover Indian universities with verified data, true costs, and real placement numbers. Compare 35+ top institutions." />
+    <meta property="twitter:image" content="/og-image.png" />
+
+    <!-- Theme Color for mobile browsers -->
+    <meta name="theme-color" content="#0071E3" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="UniVerse India" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "UniVerse India",
+      "alternateName": "UniVerse",
+      "url": "https://universe-india.com/",
+      "description": "Find your perfect university in India with verified data, true costs, and real placement numbers.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://universe-india.com/universities?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "UniVerse India",
+      "url": "https://universe-india.com/",
+      "logo": "https://universe-india.com/logo.png",
+      "sameAs": [],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "availableLanguage": ["English", "Hindi"]
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('SW registered:', reg.scope))
+            .catch(err => console.log('SW registration failed:', err));
+        });
+      }
+    </script>
+  </body>
+</html>
+

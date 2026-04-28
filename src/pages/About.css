@@ -1,0 +1,224 @@
+/* About Page */
+.about-page {
+    min-height: 100vh;
+}
+
+/* Hero */
+.about-hero {
+    padding: calc(var(--nav-height) + var(--space-9)) var(--space-5) var(--space-9);
+    text-align: center;
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+}
+
+.about-eyebrow {
+    font-size: var(--text-caption);
+    font-weight: var(--weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-primary);
+    margin-bottom: var(--space-4);
+}
+
+.about-title {
+    font-size: clamp(40px, 8vw, 64px);
+    font-weight: var(--weight-bold);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-5);
+}
+
+.about-subtitle {
+    font-size: var(--text-title-1);
+    color: var(--text-secondary);
+    line-height: 1.5;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Sections */
+.about-section {
+    padding: var(--space-9) var(--space-5);
+}
+
+.about-section.dark {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.98));
+}
+
+.about-section.belief {
+    background: var(--accent-primary);
+}
+
+.section-badge {
+    display: inline-block;
+    font-size: var(--text-footnote);
+    font-weight: var(--weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-primary);
+    padding: var(--space-2) var(--space-4);
+    background: rgba(0, 122, 255, 0.1);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-5);
+}
+
+.section-badge.light {
+    color: white;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.section-headline {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
+    margin-bottom: var(--space-6);
+}
+
+.section-headline.light {
+    color: white;
+}
+
+.dark .section-headline {
+    background: linear-gradient(135deg, #fff 0%, #a0a0a0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-content {
+    max-width: 640px;
+}
+
+.section-content p {
+    font-size: var(--text-body-large);
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+.section-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* Enemy Grid */
+.enemy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+}
+
+.enemy-card {
+    padding: var(--space-5);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+}
+
+.enemy-quote {
+    display: block;
+    font-size: var(--text-body-large);
+    font-weight: var(--weight-semibold);
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: var(--space-3);
+}
+
+.enemy-quote::before {
+    content: '"';
+    color: var(--accent-primary);
+}
+
+.enemy-quote::after {
+    content: '"';
+    color: var(--accent-primary);
+}
+
+.enemy-truth {
+    font-size: var(--text-caption);
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+}
+
+/* Belief Points */
+.belief-points {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+}
+
+.belief-point {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+}
+
+.belief-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.belief-text h3 {
+    font-size: var(--text-body);
+    font-weight: var(--weight-semibold);
+    color: white;
+    margin-bottom: var(--space-2);
+}
+
+.belief-text p {
+    font-size: var(--text-caption);
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+}
+
+/* CTA Section */
+.about-cta {
+    padding: var(--space-9) var(--space-5);
+    text-align: center;
+    background: var(--bg-secondary);
+}
+
+.cta-headline {
+    font-size: var(--text-display-2);
+    font-weight: var(--weight-bold);
+    margin-bottom: var(--space-3);
+}
+
+.cta-subtitle {
+    font-size: var(--text-body-large);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-6);
+}
+
+.cta-buttons {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-lg {
+    padding: var(--space-4) var(--space-7);
+    font-size: var(--text-body);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .enemy-grid,
+    .belief-points {
+        grid-template-columns: 1fr;
+    }
+
+    .about-hero {
+        padding-top: calc(var(--nav-height) + var(--space-7));
+    }
+
+    .about-title br {
+        display: none;
+    }
+
+    .belief-point {
+        flex-direction: column;
+        text-align: center;
+    }
+}

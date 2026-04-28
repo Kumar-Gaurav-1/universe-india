@@ -1,0 +1,682 @@
+.cost-calculator {
+    min-height: 100vh;
+    padding-top: calc(var(--nav-height) + var(--space-8));
+    padding-bottom: var(--space-9);
+    background: var(--bg-secondary);
+}
+
+.calculator-header {
+    text-align: center;
+    margin-bottom: var(--space-7);
+}
+
+.calculator-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+/* Config Panel */
+.config-panel {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-5));
+    background: var(--bg-elevated);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    border: 1px solid var(--border-light);
+}
+
+.config-section {
+    margin-bottom: var(--space-5);
+}
+
+.config-label {
+    display: block;
+    font-size: var(--text-caption);
+    font-weight: var(--weight-medium);
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+}
+
+.config-select,
+.config-input {
+    width: 100%;
+    padding: var(--space-3);
+    font-size: var(--text-body);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+}
+
+.config-select:focus,
+.config-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+}
+
+.duration-buttons {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.duration-btn {
+    flex: 1;
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-caption);
+    font-weight: var(--weight-medium);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.duration-btn:hover {
+    border-color: var(--accent-primary);
+}
+
+.duration-btn.active {
+    background: var(--accent-primary);
+    color: white;
+    border-color: var(--accent-primary);
+}
+
+.config-slider {
+    width: 100%;
+    height: 6px;
+    -webkit-appearance: none;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+}
+
+.config-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--accent-primary);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-2);
+    font-size: var(--text-footnote);
+    color: var(--text-tertiary);
+}
+
+.slider-value {
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+}
+
+.slider-value.positive {
+    color: var(--accent-danger);
+}
+
+.slider-value.negative {
+    color: var(--accent-success);
+}
+
+/* City Cost Indicator */
+.city-indicator {
+    float: right;
+    font-size: var(--text-footnote);
+    font-weight: var(--weight-regular);
+    color: var(--accent-primary);
+    cursor: help;
+}
+
+.reset-city-cost {
+    margin-top: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-footnote);
+    color: var(--accent-primary);
+    background: transparent;
+    border: 1px dashed var(--accent-primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    width: 100%;
+    transition: all var(--transition-fast);
+}
+
+.reset-city-cost:hover {
+    background: rgba(0, 122, 255, 0.1);
+}
+
+/* Toggle */
+.config-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    cursor: pointer;
+}
+
+.config-toggle input {
+    display: none;
+}
+
+.toggle-slider {
+    width: 44px;
+    height: 24px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    position: relative;
+    transition: background var(--transition-fast);
+}
+
+.toggle-slider::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    transition: transform var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.config-toggle input:checked+.toggle-slider {
+    background: var(--accent-primary);
+}
+
+.config-toggle input:checked+.toggle-slider::after {
+    transform: translateX(20px);
+}
+
+.toggle-label {
+    font-size: var(--text-caption);
+    color: var(--text-secondary);
+}
+
+/* Results Panel */
+.results-panel {
+    background: var(--bg-elevated);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    border: 1px solid var(--border-light);
+}
+
+/* Summary Cards */
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+.summary-card {
+    padding: var(--space-5);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.summary-card.primary {
+    background: var(--accent-primary);
+    color: white;
+}
+
+.summary-label {
+    display: block;
+    font-size: var(--text-footnote);
+    font-weight: var(--weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    opacity: 0.8;
+    margin-bottom: var(--space-2);
+}
+
+.summary-value {
+    display: block;
+    font-size: var(--text-headline);
+    font-weight: var(--weight-bold);
+}
+
+.summary-value.positive {
+    color: var(--accent-success);
+}
+
+.summary-note {
+    display: block;
+    font-size: var(--text-footnote);
+    opacity: 0.7;
+    margin-top: var(--space-2);
+}
+
+/* Breakdown Table */
+.breakdown-section {
+    margin-bottom: var(--space-6);
+}
+
+.breakdown-section h3 {
+    font-size: var(--text-title-2);
+    font-weight: var(--weight-semibold);
+    margin-bottom: var(--space-2);
+}
+
+.breakdown-note {
+    font-size: var(--text-caption);
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-4);
+}
+
+.breakdown-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.breakdown-table th,
+.breakdown-table td {
+    padding: var(--space-3) var(--space-4);
+    text-align: right;
+    font-size: var(--text-caption);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.breakdown-table th {
+    font-weight: var(--weight-semibold);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: var(--text-footnote);
+}
+
+.breakdown-table th:first-child,
+.breakdown-table td:first-child {
+    text-align: left;
+}
+
+.year-cell {
+    font-weight: var(--weight-medium);
+}
+
+.scholarship-cell {
+    color: var(--accent-success);
+}
+
+.net-cell {
+    font-weight: var(--weight-semibold);
+}
+
+.cumulative-cell {
+    font-weight: var(--weight-bold);
+    color: var(--accent-primary);
+}
+
+/* Cost Chart */
+.cost-chart {
+    margin-bottom: var(--space-6);
+    padding: var(--space-5);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+}
+
+.cost-chart h3 {
+    font-size: var(--text-body);
+    font-weight: var(--weight-semibold);
+    margin-bottom: var(--space-4);
+}
+
+.stacked-bar {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-end;
+    height: 100px;
+}
+
+.bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.bar-container {
+    width: 100%;
+    height: 80px;
+    display: flex;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.bar-segment {
+    height: 100%;
+}
+
+.bar-segment.tuition {
+    background: var(--accent-primary);
+}
+
+.bar-segment.living {
+    background: var(--accent-secondary);
+    opacity: 0.6;
+}
+
+.bar-label {
+    font-size: var(--text-footnote);
+    color: var(--text-tertiary);
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-5);
+    margin-top: var(--space-4);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-caption);
+    color: var(--text-secondary);
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.legend-color.tuition {
+    background: var(--accent-primary);
+}
+
+.legend-color.living {
+    background: var(--accent-secondary);
+    opacity: 0.6;
+}
+
+/* Loan Section */
+.loan-section {
+    padding: var(--space-5);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-6);
+}
+
+.loan-section h3 {
+    font-size: var(--text-body);
+    font-weight: var(--weight-semibold);
+    margin-bottom: var(--space-4);
+}
+
+.loan-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.loan-stat {
+    text-align: center;
+    padding: var(--space-3);
+    background: var(--bg-primary);
+    border-radius: var(--radius-sm);
+}
+
+.loan-stat.highlight {
+    background: var(--accent-primary);
+    color: white;
+}
+
+.loan-label {
+    display: block;
+    font-size: var(--text-footnote);
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-1);
+}
+
+.loan-stat.highlight .loan-label {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.loan-value {
+    font-size: var(--text-body);
+    font-weight: var(--weight-bold);
+}
+
+.loan-value.negative {
+    color: var(--accent-danger);
+}
+
+.loan-tip {
+    font-size: var(--text-caption);
+    color: var(--text-secondary);
+    padding: var(--space-3);
+    background: rgba(255, 214, 10, 0.1);
+    border-radius: var(--radius-sm);
+}
+
+/* Section 80E Tax Benefit */
+.tax-benefit-section {
+    margin-top: var(--space-4);
+    padding: var(--space-4);
+    background: linear-gradient(135deg, rgba(52, 199, 89, 0.08), rgba(52, 199, 89, 0.03));
+    border: 1px solid rgba(52, 199, 89, 0.2);
+    border-radius: var(--radius-md);
+}
+
+.tax-benefit-title {
+    font-size: var(--text-caption);
+    font-weight: var(--weight-semibold);
+    color: var(--accent-success);
+    margin-bottom: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.tax-info {
+    font-size: 12px;
+    opacity: 0.7;
+    cursor: help;
+}
+
+.tax-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-2);
+}
+
+.tax-stat {
+    text-align: center;
+    padding: var(--space-2);
+    background: var(--bg-primary);
+    border-radius: var(--radius-sm);
+}
+
+.tax-stat.positive {
+    background: rgba(52, 199, 89, 0.15);
+}
+
+.tax-stat.positive .tax-value {
+    color: var(--accent-success);
+}
+
+.tax-stat.highlight {
+    background: var(--accent-success);
+    color: white;
+}
+
+.tax-stat.highlight .tax-label {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.tax-label {
+    display: block;
+    font-size: var(--text-footnote);
+    color: var(--text-tertiary);
+    margin-bottom: var(--space-1);
+}
+
+.tax-value {
+    font-size: var(--text-caption);
+    font-weight: var(--weight-bold);
+}
+
+/* Budget Comparison Card */
+.budget-comparison {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-6);
+    transition: all var(--transition-fast);
+}
+
+.budget-comparison.within-budget {
+    background: linear-gradient(135deg, rgba(52, 199, 89, 0.1), rgba(52, 199, 89, 0.05));
+    border: 1px solid rgba(52, 199, 89, 0.3);
+}
+
+.budget-comparison.over-budget {
+    background: linear-gradient(135deg, rgba(255, 59, 48, 0.1), rgba(255, 59, 48, 0.05));
+    border: 1px solid rgba(255, 59, 48, 0.3);
+}
+
+.budget-status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.budget-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.within-budget .budget-icon {
+    background: rgba(52, 199, 89, 0.2);
+    color: var(--accent-success);
+}
+
+.over-budget .budget-icon {
+    background: rgba(255, 59, 48, 0.2);
+    color: var(--accent-danger);
+}
+
+.budget-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.budget-title {
+    font-weight: var(--weight-semibold);
+    font-size: var(--text-body);
+}
+
+.within-budget .budget-title {
+    color: var(--accent-success);
+}
+
+.over-budget .budget-title {
+    color: var(--accent-danger);
+}
+
+.budget-detail {
+    font-size: var(--text-caption);
+    color: var(--text-secondary);
+}
+
+.budget-edit-link {
+    font-size: var(--text-caption);
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-weight: var(--weight-medium);
+    transition: opacity var(--transition-fast);
+}
+
+.budget-edit-link:hover {
+    opacity: 0.7;
+}
+
+/* Login Prompt Card */
+.login-prompt-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4);
+    background: linear-gradient(135deg, rgba(0, 122, 255, 0.08), rgba(88, 86, 214, 0.05));
+    border: 1px solid rgba(0, 122, 255, 0.2);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-6);
+}
+
+.login-prompt-content {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.login-prompt-icon {
+    font-size: 24px;
+}
+
+.login-prompt-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.login-prompt-title {
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+}
+
+.login-prompt-detail {
+    font-size: var(--text-caption);
+    color: var(--text-secondary);
+}
+
+.btn-sm {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-caption);
+}
+
+/* Actions */
+.calculator-actions {
+    display: flex;
+    gap: var(--space-4);
+    justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .calculator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .config-panel {
+        position: static;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .loan-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .breakdown-table {
+        font-size: var(--text-footnote);
+    }
+
+    .breakdown-table th,
+    .breakdown-table td {
+        padding: var(--space-2);
+    }
+}

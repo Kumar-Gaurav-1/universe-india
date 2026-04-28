@@ -1,0 +1,113 @@
+.onboarding-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: var(--space-5);
+}
+
+.onboarding-modal {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    background: var(--bg-elevated);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    text-align: center;
+}
+
+.onboarding-skip {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    background: none;
+    border: none;
+    color: var(--text-tertiary);
+    font-size: var(--text-caption);
+    cursor: pointer;
+    padding: var(--space-2);
+}
+
+.onboarding-skip:hover {
+    color: var(--text-secondary);
+}
+
+.onboarding-content {
+    margin-bottom: var(--space-6);
+}
+
+.onboarding-icon {
+    font-size: 64px;
+    margin-bottom: var(--space-4);
+}
+
+.onboarding-title {
+    font-size: var(--text-display-2);
+    font-weight: var(--weight-bold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.onboarding-subtitle {
+    font-size: var(--text-title-2);
+    color: var(--accent-primary);
+    margin-bottom: var(--space-4);
+}
+
+.onboarding-description {
+    font-size: var(--text-body);
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.onboarding-action {
+    margin-top: var(--space-4);
+}
+
+.onboarding-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border-light);
+}
+
+.onboarding-dots {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.onboarding-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-medium);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: all var(--transition-fast);
+}
+
+.onboarding-dot.active {
+    width: 24px;
+    border-radius: var(--radius-full);
+    background: var(--accent-primary);
+}
+
+@media (max-width: 480px) {
+    .onboarding-modal {
+        padding: var(--space-6);
+    }
+
+    .onboarding-icon {
+        font-size: 48px;
+    }
+
+    .onboarding-title {
+        font-size: var(--text-headline);
+    }
+}
