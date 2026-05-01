@@ -11,6 +11,16 @@ Find your university. Compare 35+ Indian institutions — IITs, NITs, IIITs — 
 
 ---
 
+<p align="center">
+  <img src="screenshots/home.png" alt="Homepage" width="720">
+</p>
+
+<p align="center">
+  <img src="screenshots/universities.png" alt="University Explorer" width="720">
+</p>
+
+---
+
 ## What you can do
 
 **Explore** — Browse every institution with detailed profiles: fees, placements, rankings, campus life, faculty ratios.
